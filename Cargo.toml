@@ -1,0 +1,26 @@
+[package]
+name = "solana-pq-pubkey-dedup"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Slot-scoped Post-Quantum public key deduplication codec, verifier, and mainnet benchmark for Solana TxV2 (SIMD-0759) and Witness Separation (SIMD-0781)."
+repository = "https://github.com/0xNyk/solana-pq-pubkey-dedup"
+readme = "README.md"
+
+[lib]
+name = "pq_pubkey_dedup"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pq-pubkey-dedup"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
