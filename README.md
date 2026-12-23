@@ -30,7 +30,7 @@ Constants match Agave v5.0 / SIMD-0781: 200ms slots (5 slots/sec), 963 B data sh
 | **Slot-Level (200ms)** | **3,228.58** | **4,234.97** | **17.78%** | **14.15%** | **4,398** | **432.06 / 324.04 Mbps** | **37,255 (+16.49%)** |
 | 4-Slot Leader (800ms) | 3,054.73 | 4,061.12 | 22.21% | 17.68% | 4,218 | 414.38 / 310.78 Mbps | 38,850 (+21.48%) |
 
-Stacked on top of **FN-DSA-512 + SIMD-0781**, Slot-Level PQ pubkey dedup cuts live Turbine bandwidth at 5,000 TPS (32:32 FEC) by **55.89%** vs ML-DSA-44 baseline (**503.28 Mbps -> 222.02 Mbps**) and lifts the 32,768-shred TPS ceiling by **2.27x** (**31,980 -> 72,525 TPS**), with **< 0.4%** of a 200ms slot spent on Rust `--release` encode + decode + verify + reconstruct CPU work (~776 us/slot for FN-DSA-512).
+Stacked on top of **FN-DSA-512 + SIMD-0781**, Slot-Level PQ pubkey dedup cuts modeled Turbine bandwidth at 5,000 TPS (32:32 FEC) by **55.89%** vs ML-DSA-44 baseline (**503.28 Mbps -> 222.02 Mbps**) and lifts the 32,768-shred TPS ceiling by **2.27x** (**31,980 -> 72,525 TPS**), with **< 0.4%** of a 200ms slot spent on Rust `--release` encode + decode + verify + reconstruct CPU work (~776 us/slot for FN-DSA-512).
 
 ## Architecture
 
